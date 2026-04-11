@@ -50,6 +50,47 @@ Framework Web: Streamlit
 Modelagem: Mermaid.js / UML
 IA Generativa: Aplicada na geração e otimização de código
 
+📂 Estrutura das Questões
+
+O projeto é composto por 11 aplicações independentes, baseadas em cenários reais de modelagem orientada a objetos, com foco em identificação de classes, atributos, métodos e relacionamentos.
+
+| Questão | Tema                      | Descrição                                                    | Diretório     |
+| ------- | ------------------------- | ------------------------------------------------------------ | ------------- |
+| 01      | Conta de Luz              | Controle de consumo mensal e análise de maior/menor consumo  | `questao-01/` |
+| 02      | TextoSaída                | Configuração de exibição de texto (cor, tamanho, componente) | `questao-02/` |
+| 03      | Boneco em Movimento       | Controle de posição e direção em um plano cartesiano         | `questao-03/` |
+| 04      | Horário de Remédios       | Controle de horários, dosagem e reorganização diária         | `questao-04/` |
+| 05      | Gastos Diários            | Registro e análise de gastos mensais por tipo e pagamento    | `questao-05/` |
+| 06      | Comanda Eletrônica (PDV)  | Registro de consumo e cálculo de valor total                 | `questao-06/` |
+| 07      | Lista de Compras          | Planejamento mensal de compras com variações de quantidade   | `questao-07/` |
+| 08      | Coleção de CDs            | Cadastro simples de CDs por artista e ano                    | `questao-08/` |
+| 09      | Coleção de CDs (Avançado) | CDs com múltiplos artistas, músicas e relatórios             | `questao-09/` |
+| 10      | Sala de Reunião           | Controle de agendamento e disponibilidade de salas           | `questao-10/` |
+| 11      | Herança                   | Generalização entre Cliente e Funcionário com POO            | `questao-11/` |
+
+
+
+📌 Estrutura de cada questão
+
+Cada diretório segue o padrão:
+
+bash
+questao-XX/
+├── app.py
+├── README.md
+└── requirements.txt
+
+
+▶️ Execução
+
+Exemplo com a questão 11 - Vai se repetir com as demais questões. 
+
+bash
+cd questao-11
+pip install -r requirements.txt
+streamlit run app.py
+
+
 👨‍💻 Autor
 
 Luís Gustavo
