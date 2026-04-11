@@ -1,0 +1,19 @@
+Requisitos Funcionais (RF) 
+RF01 - Cadastrar salas de reunião com: código/identificação (ex.: 101), capacidade de lugares.
+RF02 – Manter cadastro de funcionários com: nome, cargo e ramal.
+RF03 - Agendar uma reunião informando: sala, data, horário de início, horário de fim, funcionário responsável e assunto.
+RF04 - Exibir a agenda do dia (grade de horários x salas) mostrando, em cada horário/sala, o responsável e o assunto da reunião.
+RF05 - Exibir a agenda do mês (permitindo navegar pelos dias do mês).
+RF06 - Realocar uma reunião existente, permitindo alterar sala e/ou data e/ou horário.
+RF07 - Impedir conflito de agendamento (não permitir duas reuniões sobrepostas na mesma sala e no mesmo horário).
+RF08 - Consultar salas livres em uma data e em uma faixa de horário (início/fim).
+RF09 - Na consulta de salas livres, mostrar também a capacidade (número de lugares) de cada sala.
+RF10 - Pesquisar/listar reuniões por critérios (ex.: por data, por sala, por funcionário).
+
+Requisitos NÃO Funcionais (RNF)
+RNF01 - Usabilidade: interface simples em formato de planilha/agenda (visualização rápida por dia).
+RNF02 - Consultas de disponibilidade devem retornar rapidamente mesmo com muitos agendamentos.
+RNF03 - Restringir ações de alteração (agendar/realocar/excluir) a usuários autorizados (pode ser por login simples, se exigido no projeto)
+RNF04 - Todos os agendamentos devem ser mantidos de forma organizada por mês e por dia, refletindo a estrutura atual de pastas e planilhas utilizada por Patrícia.
+RNF05 - permitir consulta de agenda e salas livres sem interrupções durante o expediente. 
+
