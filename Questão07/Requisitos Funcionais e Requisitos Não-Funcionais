@@ -1,0 +1,17 @@
+
+Requisitos Funcionais (RF) 
+RF01 - Cadastrar produtos com nome, unidade de compra, quantidade mensal prevista, quantidade a ser comprada e seu preço estimado. 
+RF02 - Criar/selecionar uma lista de compras de um mês (ano/mês).
+RF03 – Editar as informações de qualquer produto cadastrado. 
+RF04 – Excluir as informações de qualquer produto cadastrado. 
+RF05 - Calcular o subtotal estimado por item. 
+RF06 - Exibir o total estimado do mês (soma dos subtotais).
+RF07 - Permitir que Carolina atualize o preço estimado mensalmente após analisar o preço pago.
+
+Requisitos NÃO Funcionais (RNF) 
+RNF01 - Interface simples e responsiva (cadastro de produto, lista mensal e totais).
+RNF02 - Validações: quantidades >= 0; preço >= 0; nomes obrigatórios.
+RNF03 – A Interface deve permitir visualizar e editar a lista de forma rápida e intuitiva. 
+RNF04 - Relatório/total do mês deve ser calculado corretamente e rapidamente.
+RNF05 – O Cálculo do total deve ser atualizado automaticamente sempre que qualquer valor da lista for alterado. 
+
