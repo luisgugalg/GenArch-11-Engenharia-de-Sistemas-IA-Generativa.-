@@ -1,0 +1,15 @@
+Requisitos Funcionais (RF)
+RF01 - Cadastrar músicos.
+RF02 - Cadastrar CDs com título, ano, flags: coletânea e duplo.
+RF03 - Associar um ou mais músicos a um CD.
+RF04 - Cadastrar músicas.
+RF05 - Cadastrar faixas de um CD vinculando música e informando duração e ordem.
+RF06 - Listar faixas de um CD (com duração).
+RF07 - Relatório: listar os CDs de um determinado músico.
+RF08 - Relatório: listar em quais CDs está uma determinada música.
+
+Requisitos NÃO Funcionais (RNF) 
+RNF01 - Interface simples e responsiva.
+RNF02 - Validação de dados (ano válido; duração > 0; número faixa >= 1).
+RNF03 – As buscas e relatórios devem retornar resultados rapidamente, mesmo com uma coleção grande de CDs, músicos e músicas cadastradas. 
+
