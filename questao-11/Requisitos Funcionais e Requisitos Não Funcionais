@@ -1,0 +1,19 @@
+Requisitos Funcionais (RF) 
+RF01 - Manter cadastro de Pessoas com os dados básicos:
+      - nome
+      - data de nascimento
+RF02 - Manter cadastro de Telefones (DDD, DDI, número) associados a uma Pessoa, permitindo que:
+      - uma Pessoa possua um ou vários telefones.
+RF03 - Manter cadastro de Endereços (logradouro, bairro, número) e associar a Pessoas, permitindo que:
+      - uma Pessoa possua um ou vários endereços;
+      - um Endereço possa estar associado a várias Pessoas.
+RF04 - Manter cadastro de Clientes (especialização de Pessoa), registrando os dados específicos do cliente
+      (ex.: código, limite de crédito, data de compra — conforme a modelagem da imagem).
+RF05 - Manter cadastro de Funcionários (especialização de Pessoa), registrando os dados específicos do funcionário
+      (ex.: matrícula, salário, data de admissão).
+RF06 - Manter cadastro de Profissões e associar Profissão a Cliente, permitindo que:
+      - um Cliente possua 1 ou mais profissões;
+      - uma Profissão possa estar associada a vários Clientes.
+RF07 - Manter cadastro de Cargos e associar Cargo a Funcionário, permitindo que:
+      - um Funcionário possua 1 cargo;
+      - um Cargo possa estar associado a um ou vários Funcionários.
