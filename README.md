@@ -1,28 +1,58 @@
-Engenharia-de-Sistemas-IA-Generativa.
-O GenArch-11 é um ecossistema de desenvolvimento que une os fundamentos da Engenharia de Software com o poder da Inteligência Artificial Generativa. O projeto consiste na concepção, modelagem e implementação de 11 aplicações independentes, utilizando Python e Streamlit. 
+🧠 Engenharia de Sistemas com IA Generativa — GenArch-11
 
-O diferencial deste repositório é o fluxo de trabalho "Doc-to-Code": cada aplicação nasce de uma análise rigorosa de requisitos e diagramas de classes, que servem como prompt estruturado para a geração de código assistida por IA.
+O GenArch-11 é um ecossistema de desenvolvimento que integra os princípios da Engenharia de Software com o potencial da Inteligência Artificial Generativa.
 
+O projeto consiste na concepção, modelagem e implementação de 11 aplicações independentes, desenvolvidas em Python com interface interativa em Streamlit.
 
-Escopo das Aplicações
-Para cada um dos 11 sistemas, o projeto entrega:
+🚀 Diferencial
 
-Levantamento de Requisitos: Definição detalhada de Requisitos Funcionais (RF) e Não Funcionais (RNF).
+O principal destaque deste repositório é a abordagem Doc-to-Code:
 
-Modelagem UML: Diagramas de classes que regem a lógica de negócio e os relacionamentos.
+Cada aplicação é construída a partir de uma análise rigorosa de requisitos e modelagem UML, que são utilizadas como prompts estruturados para geração de código assistida por IA.
 
-Desenvolvimento Assistido por IA: Implementação em Python utilizando técnicas avançadas de Prompt Engineering.
+Essa metodologia garante maior:
 
-Interface de Usuário: Front-end reativo e dashboards interativos com Streamlit.🚀 Tecnologias Utilizadas
-Linguagem: Python 3.x
+Consistência arquitetural
+Clareza na lógica de negócio
+Produtividade no desenvolvimento
 
+📦 Escopo das Aplicações
+
+Para cada um dos 11 sistemas, o projeto contempla:
+
+📋 Levantamento de Requisitos
+
+Definição detalhada de:
+  Requisitos Funcionais (RF)
+  Requisitos Não Funcionais (RNF)
+
+🧩 Modelagem UML
+
+Diagramas de classes
+  Estruturação da lógica de negócio
+  Definição de relacionamentos entre entidades
+
+🤖 Desenvolvimento Assistido por IA
+
+Implementação em Python
+  Uso de técnicas avançadas de Prompt Engineering
+  Apoio da IA na geração, refatoração e automação de lógica complexa
+
+🎨 Interface de Usuário
+
+  Front-end reativo com Streamlit
+  Dashboards interativos
+
+🛠️ Tecnologias Utilizadas
+
+Linguagem: Python 3.14.0
 Framework Web: Streamlit
-
 Modelagem: Mermaid.js / UML
+IA Generativa: Aplicada na geração e otimização de código
 
-IA Generativa: Utilizada para refatoração de código e automação de lógica complexa.
+👨‍💻 Autor
 
+Luís Gustavo
+Desenvolvedor Júnior | Acadêmico de Análise e Desenvolvimento de Sistemas e Cybersecurity. 
 
-Luís Gustavo Desenvolvedor Junior | Acadêmico de Análise e Desenvolvimento de Sistemas Focado no ecossistema Python, e integração de Inteligência Artificial com Streamlit. 
-
-Este projeto faz parte do portfólio de estudos avançados em Análise e Projeto de Sistemas. 
+Focado no ecossistema Python e na integração de Inteligência Artificial com aplicações interativas.
