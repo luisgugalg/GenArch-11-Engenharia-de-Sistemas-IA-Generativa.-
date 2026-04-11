@@ -1,0 +1,95 @@
+Requisitos Funcionais
+
+São as funções que o sistema deve realizar.
+
+Cadastrar uma conta de luz mensal.
+Registrar a data da leitura do relógio.
+Registrar o número da leitura.
+Registrar a quantidade de KW gastos no mês.
+Registrar o valor a pagar da conta.
+Registrar a data de pagamento.
+Registrar a média de consumo.
+Consultar o mês de menor consumo.
+Consultar o mês de maior consumo.
+Exibir os dados das contas cadastradas em formato de lista ou planilha.
+Requisitos Não Funcionais
+
+São características de qualidade ou restrições do sistema.
+
+O sistema deve armazenar os dados de forma organizada e consistente.
+A consulta de menor e maior consumo deve ser feita rapidamente.
+O sistema deve permitir fácil visualização das informações mensais.
+Os campos de data devem seguir um formato padrão, por exemplo dd/mm/aaaa.
+Os valores numéricos devem ser apresentados corretamente, com casas decimais quando necessário.
+O sistema deve garantir exatidão nos cálculos de consumo e média.
+A interface deve ser simples e de fácil uso.
+Os dados cadastrados devem poder ser atualizados sem comprometer os registros existentes.
+Classes, Atributos e Métodos
+1. Classe: ContaDeLuz
+
+Representa cada conta mensal.
+
+Atributos:
+
+dataLeitura
+numeroLeitura
+kwGasto
+valorPagar
+dataPagamento
+mediaConsumo
+mesReferencia
+
+Métodos:
+
+cadastrarConta()
+calcularMediaConsumo()
+obterMesReferencia()
+exibirConta()
+2. Classe: ControleContaDeLuz
+
+Responsável por gerenciar o conjunto de contas cadastradas.
+
+Atributos:
+
+listaContas
+
+Métodos:
+
+adicionarConta(conta)
+buscarMenorConsumo()
+buscarMaiorConsumo()
+listarContas()
+gerarRelatorio()
+Possível resposta curta para entregar
+
+Classes:
+
+ContaDeLuz
+ControleContaDeLuz
+
+Atributos da classe ContaDeLuz:
+
+dataLeitura
+numeroLeitura
+kwGasto
+valorPagar
+dataPagamento
+mediaConsumo
+mesReferencia
+
+Métodos da classe ContaDeLuz:
+
+cadastrarConta()
+calcularMediaConsumo()
+exibirConta()
+
+Atributos da classe ControleContaDeLuz:
+
+listaContas
+
+Métodos da classe ControleContaDeLuz:
+
+adicionarConta()
+buscarMenorConsumo()
+buscarMaiorConsumo()
+listarContas()
