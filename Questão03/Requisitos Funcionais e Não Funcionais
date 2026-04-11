@@ -1,0 +1,23 @@
+03 – Exercício: Classe Boneco em Movimento
+
+Cenário: Professor Ricardo Roberto decidiu criar uma classe que permita mover um boneco na tela.
+
+Esse boneco deve ter nome, posição da coordenada X, posição da coordenada Y e direção atual (cima, baixo, direita, esquerda). 
+
+Requisitos Funcionais (RF) 
+RF01 – Cadastrar o nome do boneco. 
+RF02 – Exibir a posição atual do boneco (X, Y).
+RF03 – Exibir a direção atual do boneco (Cima, baixo, direita, esquerda). 
+RF04 – Permitir mover o boneco para cima, eixo y. 
+RF05 – Permitir mover o boneco para baixo, eixo y. 
+RF06 – Permitir mover o boneco para esquerda, eixo x. 
+RF07 – Permitir mover o boneco para direito, eixo x. 
+RF08 – Ao mover o boneco, atualizar automaticamente a posição. 
+
+Requisitos NÃO funcionais (NRF)
+NRF01 – Tempo de resposta 0.5s.
+NRF02 – Consistência dos dados.
+NRF03 – Direção deve ser restrita aos 4 locais (Cima, baixo, direita, esquerda).
+NRF04 – Página limpa e interface simples, com a desenvoltura em 2 Cliques. 
+
+
