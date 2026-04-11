@@ -1,452 +1,445 @@
-# Questão 11 — Herança com Streamlit e Python
+README — Questão 11: Diagrama de Classes
 
-## 1. Visão geral do projeto
+1. Descrição da questão
 
-Este projeto apresenta uma aplicação acadêmica desenvolvida em **Python com Streamlit**, com foco na demonstração do conceito de **Herança** na **Programação Orientada a Objetos (POO)**.
+Esta questão propõe a construção e a interpretação de um Diagrama de Classes UML para representar a estrutura de um sistema orientado a objetos.
+O foco principal está em modelar corretamente:
 
-A proposta central consiste em refatorar uma modelagem anterior, na qual as entidades **Cliente** e **Funcionário** estavam estruturadas de modo redundante, para um novo modelo orientado a **generalização e especialização**.
+as classes do domínio;
+seus atributos;
+os relacionamentos entre as entidades;
+a herança entre classes;
+as cardinalidades;
+e a organização do sistema com alta coesão e baixo acoplamento.
 
-Nesse novo desenho:
+A modelagem apresentada busca representar um cenário com pessoas, clientes, funcionários, endereços, telefones, cargos e profissões, evidenciando como essas entidades se conectam em um sistema real.
 
-- a classe **Pessoa** atua como **superclasse**;
-- as classes **Cliente** e **Funcionario** atuam como **subclasses**;
-- os atributos comuns são centralizados na superclasse;
-- os atributos específicos permanecem em cada subclasse;
-- a interface em Streamlit permite cadastrar, listar e separar visualmente os registros por tipo.
+2. Objetivo da atividade
 
----
+O objetivo desta questão é aplicar os conceitos de Programação Orientada a Objetos e modelagem UML, demonstrando:
 
-## 2. Objetivo acadêmico
+identificação de classes e responsabilidades;
+uso de generalização/especialização;
+separação entre atributos comuns e atributos específicos;
+definição de associações entre entidades;
+interpretação de multiplicidade;
+organização lógica do domínio do problema.
 
-O objetivo desta questão é comprovar, de forma prática, a aplicação dos seguintes conceitos:
+Além disso, a questão reforça boas práticas de modelagem, como evitar duplicação de dados e distribuir responsabilidades de forma clara.
 
-- **Herança**
-- **Generalização**
-- **Especialização**
-- **Reaproveitamento de código**
-- **Redução de redundância**
-- **Organização orientada a objetos**
-- **Integração entre backend em Python e interface interativa em Streamlit**
+3. Visão geral da modelagem
 
-A solução também evidencia como a herança melhora a legibilidade e a manutenção do código, principalmente quando há múltiplas entidades que compartilham atributos em comum.
+O diagrama apresenta a classe Pessoa como elemento central da modelagem.
+A partir dela, surgem especializações e associações com outras entidades do sistema.
 
----
+Estrutura principal do diagrama
+Pessoa é a superclasse.
+Cliente e Funcionário herdam de Pessoa.
+Pessoa se relaciona com Telefone.
+Pessoa se relaciona com Endereço.
+Cliente se relaciona com Profissão.
+Funcionário se relaciona com Cargo.
 
-## 3. Estrutura conceitual da modelagem
+Essa organização permite reutilizar atributos comuns e especializar apenas o que for necessário em cada classe derivada.
 
-### 3.1 Superclasse
+4. Classes do diagrama
+4.1 Classe Pessoa
 
-A classe base do sistema é:
+A classe Pessoa é a superclasse da modelagem.
+Ela representa os dados comuns que podem ser compartilhados por clientes e funcionários.
 
-```python
-class Pessoa
-```
+Atributos
+nome: String
+dtNascimento: Date
+Papel no sistema
 
-Ela representa a abstração geral de um usuário do sistema.
+A função da classe Pessoa é centralizar as informações genéricas de qualquer pessoa cadastrada no sistema.
+Em vez de repetir nome e data de nascimento em várias classes, esses atributos são definidos uma única vez.
 
-#### Atributos comuns da superclasse `Pessoa`
+Vantagem dessa abordagem
+evita redundância;
+facilita manutenção;
+melhora a reutilização;
+torna o modelo mais limpo e escalável.
+4.2 Classe Endereco
 
-- `nome`
-- `cpf`
-- `email`
-- `telefone`
+A classe Endereco representa os dados de localização associados a uma pessoa.
 
-Esses atributos foram concentrados em um único ponto da aplicação para evitar duplicação entre cliente e funcionário.
+Atributos
+id: int
+logradouro: string
+bairro: string
+numero: string
+Papel no sistema
 
----
+Ela armazena as informações de endereço sem misturá-las diretamente com a classe Pessoa.
+Isso melhora a organização do modelo e separa responsabilidades.
 
-### 3.2 Subclasses
+4.3 Classe Telefone
 
-As subclasses especializadas são:
+A classe Telefone representa os números de telefone associados a uma pessoa.
 
-```python
-class Cliente(Pessoa)
-class Funcionario(Pessoa)
-```
+Atributos
+DDD: string
+DDI: String
+numero: String
+Observação importante
 
-#### Classe `Cliente`
+Os dados foram definidos como string porque não serão utilizados para cálculos, mas apenas para armazenamento e exibição.
+Essa é uma escolha correta, pois números de telefone podem conter:
 
-A classe `Cliente` herda todos os atributos da classe `Pessoa` e adiciona:
+zeros à esquerda;
+símbolos;
+códigos internacionais;
+formatações específicas.
+4.4 Classe Cliente
 
-- `codigo_cliente`
-- `endereco`
-- `limite_credito`
+A classe Cliente é uma subclasse de Pessoa.
 
-#### Classe `Funcionario`
+Atributos
+codigo: int
+limiteCredito: float
+dtCompra: Date
+Papel no sistema
 
-A classe `Funcionario` herda todos os atributos da classe `Pessoa` e adiciona:
+Representa as pessoas que possuem vínculo comercial com o sistema, ou seja, que realizam compras e possuem informações específicas de cliente.
 
-- `matricula`
-- `cargo`
-- `salario`
+Herança
 
----
+Como Cliente herda de Pessoa, ele também possui:
 
-## 4. Como a herança foi aplicada no código
+nome
+dtNascimento
 
-A herança foi aplicada utilizando a sintaxe de subclasses do Python:
+Esses atributos não precisam ser repetidos na própria classe Cliente.
 
-```python
+4.5 Classe Funcionario
+
+A classe Funcionario também é uma subclasse de Pessoa.
+
+Atributos
+matricula: String
+salario: Float
+dtAdmissao: Date
+Papel no sistema
+
+Representa os colaboradores da organização, armazenando dados próprios da relação de trabalho.
+
+Herança
+
+Assim como Cliente, o Funcionario herda automaticamente de Pessoa:
+
+nome
+dtNascimento
+4.6 Classe Profissao
+
+A classe Profissao descreve a profissão vinculada ao cliente.
+
+Atributos
+idProfissao: int
+nomeProfissao: string
+Papel no sistema
+
+Serve para categorizar ou identificar a ocupação profissional do cliente.
+
+4.7 Classe Cargo
+
+A classe Cargo representa a função ocupada por um funcionário dentro da organização.
+
+Atributos
+idCargo: int
+descricaoCargo: string
+Papel no sistema
+
+Permite estruturar melhor a hierarquia e os dados funcionais do colaborador.
+
+5. Relacionamentos do diagrama
+5.1 Relacionamento entre Pessoa e Endereco
+
+O diagrama indica uma associação entre Pessoa e Endereco.
+
+Interpretação
+
+O texto anotado informa que:
+
+um endereço pode estar associado a várias pessoas;
+uma pessoa pode estar associada a um ou vários endereços.
+Leitura prática
+
+Esse relacionamento pode ser entendido como uma associação de múltiplos para múltiplos, dependendo da regra de negócio adotada.
+
+Exemplo
+duas pessoas podem morar no mesmo endereço;
+uma pessoa pode possuir mais de um endereço, como residencial e comercial.
+Regra importante
+
+Esse tipo de modelagem é útil em cenários reais, pois evita duplicação desnecessária de endereços.
+
+5.2 Relacionamento entre Pessoa e Telefone
+
+O diagrama informa que:
+
+a pessoa pode ter um ou vários números de telefone.
+Interpretação
+
+Uma única pessoa pode possuir:
+
+telefone residencial;
+celular pessoal;
+telefone comercial;
+telefone de contato alternativo.
+Cardinalidade esperada
+uma pessoa → 1..* telefones
+
+Isso indica que o sistema deve permitir mais de um telefone por pessoa.
+
+5.3 Herança entre Pessoa, Cliente e Funcionario
+
+Esse é um dos pontos centrais da questão.
+
+Interpretação
+
+Cliente e Funcionario são especializações de Pessoa.
+
+Significado
+
+Toda instância de Cliente é também uma Pessoa.
+Toda instância de Funcionario é também uma Pessoa.
+
+Vantagens
+reaproveitamento de atributos comuns;
+redução de duplicidade;
+melhor organização semântica;
+facilidade de expansão futura.
+Exemplo
+
+Se futuramente o sistema precisar incluir outra entidade, como Fornecedor, ela também poderia herdar de Pessoa, caso compartilhe os mesmos dados básicos.
+
+5.4 Relacionamento entre Cliente e Profissao
+
+O diagrama conecta Cliente à classe Profissao.
+
+Interpretação
+
+Esse relacionamento indica que o cliente está vinculado a uma profissão.
+
+Possível leitura de negócio
+um cliente pode ter uma profissão;
+uma mesma profissão pode estar associada a vários clientes.
+Exemplo
+
+Diversos clientes podem possuir a profissão “Professor”, “Engenheiro” ou “Administrador”.
+
+5.5 Relacionamento entre Funcionario e Cargo
+
+O diagrama informa que:
+
+o funcionário está associado a um cargo;
+o cargo pode ter um ou vários funcionários.
+Interpretação
+
+Cada funcionário ocupa um cargo específico, enquanto um cargo pode ser compartilhado por vários funcionários.
+
+Exemplo
+
+O cargo “Atendente” pode estar associado a muitos funcionários.
+
+Cardinalidade
+funcionário → 1 cargo
+cargo → 1..* funcionários
+6. Cardinalidades identificadas
+
+As cardinalidades representam a quantidade de instâncias que podem participar de um relacionamento.
+
+Resumo das cardinalidades presentes no diagrama
+
+Pessoa ↔ Telefone
+
+uma pessoa pode ter um ou vários telefones
+
+Funcionario ↔ Cargo
+
+um funcionário possui um cargo
+um cargo pode ter um ou vários funcionários
+
+Pessoa ↔ Endereco
+
+um endereço pode estar associado a várias pessoas
+uma pessoa pode estar associada a um ou vários endereços
+
+Cliente ↔ Profissao
+
+o cliente se associa a uma profissão, e uma profissão pode atender vários clientes, conforme a leitura mais coerente do modelo
+7. Aplicação dos conceitos de POO
+
+Esta questão trabalha diretamente os seguintes conceitos:
+
+7.1 Herança
+
+A herança aparece quando Cliente e Funcionario reaproveitam atributos da classe Pessoa.
+
+7.2 Generalização
+
+Pessoa representa a generalização dos elementos que têm características em comum.
+
+7.3 Especialização
+
+Cliente e Funcionario são especializações, pois acrescentam características próprias.
+
+7.4 Associação
+
+As classes se conectam por meio de relacionamentos que representam vínculos do domínio real.
+
+7.5 Coesão
+
+Cada classe possui uma responsabilidade bem definida.
+
+7.6 Baixo acoplamento
+
+Separar telefone, endereço, cargo e profissão em classes próprias torna o sistema mais modular e mais fácil de evoluir.
+
+8. Justificativa da modelagem
+
+A anotação do diagrama destaca que a transformação de classes e responsabilidades ajuda a alcançar:
+
+alta coesão;
+baixo acoplamento;
+melhor manutenção;
+melhor escalabilidade;
+divisão mais clara de responsabilidades.
+
+Isso significa que o sistema passa a crescer de forma mais organizada, porque cada parte tem sua função própria.
+
+Exemplo dessa melhoria
+
+Em vez de colocar telefone, endereço, profissão e cargo todos dentro de uma única classe grande e confusa, o modelo distribui essas informações em entidades próprias.
+
+Resultado:
+
+maior clareza;
+menos repetição;
+maior facilidade para alteração futura;
+estrutura mais próxima do mundo real.
+9. Regras de negócio implícitas no diagrama
+
+Com base na modelagem, é possível identificar as seguintes regras de negócio:
+
+Toda pessoa deve possuir dados básicos, como nome e data de nascimento.
+Cliente e funcionário são tipos específicos de pessoa.
+Uma pessoa pode possuir múltiplos telefones.
+Um endereço pode ser compartilhado por várias pessoas.
+Uma pessoa pode ter um ou mais endereços.
+Um funcionário obrigatoriamente está vinculado a um cargo.
+Um cargo pode ser ocupado por vários funcionários.
+Um cliente pode estar relacionado a uma profissão.
+Telefone deve ser armazenado como texto, e não como número inteiro.
+A modelagem foi construída pensando em reutilização e expansão do sistema.
+10. Possível implementação em código orientado a objetos
+
+A seguir está uma interpretação simplificada de como essa modelagem poderia ser levada para código:
+
+class Pessoa:
+    def __init__(self, nome, dt_nascimento):
+        self.nome = nome
+        self.dt_nascimento = dt_nascimento
+        self.telefones = []
+        self.enderecos = []
+
+
 class Cliente(Pessoa):
-```
+    def __init__(self, nome, dt_nascimento, codigo, limite_credito, dt_compra, profissao):
+        super().__init__(nome, dt_nascimento)
+        self.codigo = codigo
+        self.limite_credito = limite_credito
+        self.dt_compra = dt_compra
+        self.profissao = profissao
 
-e
 
-```python
 class Funcionario(Pessoa):
-```
-
-Além disso, o reaproveitamento dos atributos gerais foi realizado através do uso de `super()` dentro do método construtor `__init__`.
-
-### Exemplo conceitual
-
-```python
-super().__init__(nome, cpf, email, telefone)
-```
-
-Com isso:
-
-- a superclasse inicializa os dados comuns;
-- a subclasse complementa a construção do objeto com seus próprios atributos;
-- o código fica mais organizado e menos repetitivo.
-
----
-
-## 5. Benefícios da refatoração
-
-A refatoração proposta traz os seguintes ganhos:
-
-### 5.1 Eliminação de redundância
-
-Sem herança, os mesmos atributos gerais precisariam ser declarados e manipulados separadamente em `Cliente` e `Funcionario`.
-
-Com a criação da superclasse `Pessoa`, os atributos comuns passam a existir em um único local.
-
-### 5.2 Melhor organização da modelagem
-
-A solução deixa explícita a relação entre as entidades:
-
-- **Pessoa** é o conceito genérico;
-- **Cliente** e **Funcionario** são especializações desse conceito.
-
-### 5.3 Facilidade de manutenção
-
-Caso seja necessário alterar a estrutura comum da aplicação, a mudança é feita apenas na superclasse.
-
-### 5.4 Clareza didática
-
-A aplicação demonstra visualmente, na interface, que existe uma base comum e partes específicas para cada tipo de usuário.
-
----
-
-## 6. Organização funcional da aplicação
-
-A aplicação foi construída em um único arquivo `app.py`, conforme solicitado, com separação lógica por:
-
-- classes de domínio;
-- funções de apoio;
-- funções de interface;
-- controle de estado com `st.session_state`.
-
----
-
-## 7. Funcionalidades implementadas
-
-### 7.1 Cadastro de usuários
-
-Na aba **Cadastro**, o usuário escolhe o tipo de registro:
-
-- `Cliente`
-- `Funcionário`
-
-Após essa escolha, a interface apresenta:
-
-#### Dados gerais
-
-- Nome
-- CPF
-- E-mail
-- Telefone
-
-#### Dados específicos do Cliente
-
-- Código do Cliente
-- Endereço
-- Limite de Crédito
-
-#### Dados específicos do Funcionário
-
-- Matrícula
-- Cargo
-- Salário
-
-A renderização dinâmica dos campos específicos comprova a separação entre a parte herdada e a parte especializada da modelagem.
-
----
-
-### 7.2 Lista geral de instâncias
-
-A aba **Lista Geral** exibe todos os objetos cadastrados em uma coleção unificada.
-
-Essa coleção representa um ponto importante da herança, pois armazena instâncias de subclasses diferentes sob uma visão geral comum.
-
-Nessa tela, também há:
-
-- métrica total de registros;
-- total de clientes;
-- total de funcionários;
-- filtro por tipo.
-
----
-
-### 7.3 Subpainel de clientes
-
-A aba **Clientes** mostra apenas os objetos pertencentes à classe `Cliente`.
-
-Nela é possível:
-
-- visualizar registros específicos de clientes;
-- realizar busca por nome;
-- observar os dados herdados e os dados próprios da subclasse.
-
----
-
-### 7.4 Subpainel de funcionários
-
-A aba **Funcionários** mostra apenas os objetos pertencentes à classe `Funcionario`.
-
-Nela é possível:
-
-- visualizar registros específicos de funcionários;
-- realizar busca por nome;
-- observar a separação entre dados gerais e dados especializados.
-
----
-
-### 7.5 Relatório unificado
-
-A aba **Relatório** consolida as informações cadastradas e apresenta uma visão unificada dos objetos.
-
-Esse relatório demonstra que:
-
-- todos os registros compartilham uma base comum;
-- cada subclasse acrescenta seus próprios dados;
-- a herança permite unificação com flexibilidade.
-
----
-
-## 8. Estrutura lógica do código
-
-A implementação foi dividida nos seguintes blocos:
-
-### 8.1 Classes do domínio
-
-- `Pessoa`
-- `Cliente`
-- `Funcionario`
-
-### 8.2 Inicialização do estado
-
-Função responsável por criar as listas em memória:
-
-- `lista_geral`
-- `clientes`
-- `funcionarios`
-
-### 8.3 Funções de validação
-
-Foram criadas rotinas para:
-
-- validar campos obrigatórios;
-- evitar CPF duplicado;
-- verificar consistência mínima dos dados.
-
-### 8.4 Funções de cadastro
-
-As funções:
-
-- `cadastrar_cliente()`
-- `cadastrar_funcionario()`
-
-instanciam os objetos das subclasses e os inserem nas listas apropriadas.
-
-### 8.5 Funções de tela
-
-As telas foram separadas por responsabilidade:
-
-- `tela_cadastro()`
-- `tela_lista_geral()`
-- `tela_clientes()`
-- `tela_funcionarios()`
-- `tela_relatorio()`
-
----
-
-## 9. Uso do `session_state`
-
-O armazenamento dos dados foi feito com `st.session_state`, conforme a restrição do enunciado.
-
-Isso significa que:
-
-- os dados permanecem durante a interação da sessão;
-- não há uso de banco de dados;
-- não há persistência em disco;
-- a aplicação trabalha em memória, de forma simples e compatível com a proposta acadêmica.
-
-### Estruturas utilizadas
-
-```python
-st.session_state.lista_geral
-st.session_state.clientes
-st.session_state.funcionarios
-```
-
----
-
-## 10. Como executar o projeto
-
-### 10.1 Requisitos
-
-- Python 3.10 ou superior
-- Streamlit instalado
-
-### 10.2 Instalação da dependência
-
-```bash
-pip install -r requirements.txt
-```
-
-### 10.3 Execução
-
-No terminal, dentro da pasta do projeto, execute:
-
-```bash
-streamlit run app.py
-```
-
----
-
-## 11. Estrutura do projeto
-
-```bash
-projeto-heranca/
-├── app.py
-├── README.md
-└── requirements.txt
-```
-
----
-
-## 12. Exemplo de `requirements.txt`
-
-```txt
-streamlit
-```
-
----
-
-## 13. Demonstração do conceito de generalização
-
-A **generalização** ocorre quando se identifica que duas ou mais classes possuem características em comum e essas características passam a ser abstraídas em uma classe mais geral.
-
-Neste projeto:
-
-- `Cliente` e `Funcionario` possuíam campos repetidos;
-- esses campos foram movidos para a classe `Pessoa`;
-- isso representa formalmente a generalização do modelo.
-
-Em termos práticos, a generalização foi evidenciada no código ao centralizar os seguintes dados na superclasse:
-
-- nome
-- cpf
-- email
-- telefone
-
----
-
-## 14. Demonstração do conceito de especialização
-
-A **especialização** ocorre quando cada subclasse herda a estrutura comum da superclasse e mantém apenas suas particularidades.
-
-Neste projeto:
-
-### `Cliente` especializa `Pessoa` com:
-
-- código do cliente;
-- endereço;
-- limite de crédito.
-
-### `Funcionario` especializa `Pessoa` com:
-
-- matrícula;
-- cargo;
-- salário.
-
-Assim, a aplicação mostra com clareza o equilíbrio entre:
-
-- reaproveitamento da base comum;
-- distinção entre os perfis específicos.
-
----
-
-## 15. Justificativa técnica da solução
-
-A solução foi planejada para atender ao contexto acadêmico solicitado, priorizando:
-
-- clareza didática;
-- simplicidade de execução;
-- organização de código;
-- uso direto de herança;
-- compatibilidade com Streamlit;
-- ausência de complexidades desnecessárias como banco de dados, APIs REST ou ORMs.
-
----
-
-## 16. Pontos de qualidade observados
-
-A implementação contempla os seguintes pontos positivos:
-
-- uso correto de superclasse e subclasses;
-- uso de `super()` para reaproveitamento do construtor;
-- separação entre dados gerais e específicos;
-- interface organizada por abas;
-- uso de formulários com `st.form`;
-- renderização condicional de campos conforme o tipo selecionado;
-- armazenamento em memória com `session_state`;
-- listagens separadas e relatório consolidado;
-- código legível e adequado ao contexto universitário.
-
----
-
-## 17. Possíveis extensões futuras
-
-Embora a proposta atual seja intencionalmente simples, o projeto poderia evoluir futuramente para incluir:
-
-- edição de registros;
-- exclusão de registros;
-- exportação de relatórios;
-- persistência em arquivo ou banco de dados;
-- autenticação;
-- filtros avançados.
-
-Essas melhorias, porém, não são necessárias para a entrega desta questão.
-
----
-
-## 18. Conclusão
-
-Esta solução demonstra, de forma prática e visual, a aplicação do conceito de **Herança** em Python com apoio do Streamlit.
-
-A criação da superclasse `Pessoa` permitiu:
-
-- remover duplicação de atributos;
-- organizar melhor o domínio;
-- evidenciar os conceitos de generalização e especialização;
-- construir uma interface limpa e objetiva para cadastro e listagem.
-
-Desse modo, o projeto atende ao propósito acadêmico da atividade ao unir:
-
-- modelagem orientada a objetos;
-- refatoração conceitual;
-- implementação funcional;
-- apresentação visual interativa.
+    def __init__(self, nome, dt_nascimento, matricula, salario, dt_admissao, cargo):
+        super().__init__(nome, dt_nascimento)
+        self.matricula = matricula
+        self.salario = salario
+        self.dt_admissao = dt_admissao
+        self.cargo = cargo
+
+
+class Telefone:
+    def __init__(self, ddi, ddd, numero):
+        self.ddi = ddi
+        self.ddd = ddd
+        self.numero = numero
+
+
+class Endereco:
+    def __init__(self, id_endereco, logradouro, bairro, numero):
+        self.id = id_endereco
+        self.logradouro = logradouro
+        self.bairro = bairro
+        self.numero = numero
+
+
+class Profissao:
+    def __init__(self, id_profissao, nome_profissao):
+        self.id_profissao = id_profissao
+        self.nome_profissao = nome_profissao
+
+
+class Cargo:
+    def __init__(self, id_cargo, descricao_cargo):
+        self.id_cargo = id_cargo
+        self.descricao_cargo = descricao_cargo
+11. Análise técnica da modelagem
+
+A modelagem está correta do ponto de vista conceitual porque:
+
+separa bem os elementos do domínio;
+aplica herança de forma apropriada;
+usa entidades específicas para dados independentes;
+representa o mundo real com boa fidelidade;
+permite evolução futura do sistema.
+Pontos fortes
+boa reutilização por meio de Pessoa;
+classes específicas para evitar sobrecarga de responsabilidades;
+relacionamentos coerentes;
+organização adequada para implementação em banco de dados e em código.
+Possível melhoria
+
+Ao passar esse diagrama para implementação real, pode ser necessário definir com mais precisão:
+
+se Pessoa e Endereco será de fato muitos-para-muitos;
+se Cliente terá exatamente uma profissão ou várias;
+se telefone será obrigatório ou opcional.
+
+Esses detalhes dependem da regra de negócio final.
+
+12. Conclusão
+
+A Questão 11 demonstra uma modelagem orientada a objetos bem estruturada, com uso correto de:
+
+herança;
+associações;
+cardinalidade;
+separação de responsabilidades.
+
+A classe Pessoa funciona como núcleo do modelo, enquanto Cliente e Funcionario representam especializações naturais.
+As classes auxiliares Endereco, Telefone, Profissao e Cargo enriquecem o domínio e tornam a estrutura mais próxima de uma aplicação real.
+
+Trata-se de uma solução que favorece:
+
+manutenção;
+clareza;
+escalabilidade;
+reaproveitamento de código;
+fidelidade ao paradigma orientado a objetos.
+13. Resumo final
+
+Este diagrama modela um sistema em que:
+
+Pessoa é a classe principal;
+Cliente e Funcionario herdam de Pessoa;
+Pessoa pode ter múltiplos telefones;
+Pessoa pode estar ligada a um ou mais endereços;
+Cliente se relaciona com Profissao;
+Funcionario se relaciona com Cargo;
+o sistema foi estruturado com foco em organização, manutenção e crescimento.
