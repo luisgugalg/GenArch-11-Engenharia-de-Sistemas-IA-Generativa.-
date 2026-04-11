@@ -1,0 +1,5 @@
+@startuml
+class Musico
+class CD
+class Faixa
+@enduml
