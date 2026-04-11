@@ -1,183 +1,105 @@
-Sistema de Controle de Salas de Reunião
+ 
 
+# Sistema de Controle de Salas de Reunião
 
-📌 Descrição
+## Objetivo
 
-O Sistema de Controle de Salas de Reunião é uma aplicação web desenvolvida em Python utilizando o framework Streamlit, com o objetivo de facilitar a gestão de salas de reunião dentro de uma empresa.
+Esta aplicação foi desenvolvida em *Python* com *Streamlit* para controlar o uso de salas de reunião de uma empresa.
 
-A aplicação permite cadastrar funcionários e salas, além de gerenciar o agendamento de reuniões, evitando conflitos de horário e otimizando o uso dos espaços disponíveis.
+O sistema foi pensado com base na situação em que *Patrícia* precisa administrar o uso de três salas de reunião, realizando o cadastro de funcionários, o cadastro de salas, o agendamento de reuniões, a realocação de reuniões e a consulta de salas disponíveis em uma determinada data e faixa de horário.
 
-🎯 Objetivo
+O objetivo principal é facilitar a organização das reuniões, evitar conflitos de uso das salas e permitir uma gestão simples e eficiente do ambiente corporativo.
 
-O sistema foi desenvolvido para resolver o problema de organização de reuniões corporativas, garantindo:
+---
 
-Controle eficiente do uso das salas
-Evitar conflitos de horários
-Facilidade no gerenciamento de reuniões
-Melhor organização do ambiente corporativo
-🚀 Funcionalidades
-👤 Cadastro de Funcionários
+## Funcionalidades
 
-Permite cadastrar funcionários com:
+A aplicação oferece as seguintes funcionalidades:
 
-Nome
-Cargo
-Ramal
+### 1. Cadastro de funcionários
+Permite cadastrar funcionários com os seguintes dados:
+- nome
+- cargo
+- ramal
 
-Os funcionários cadastrados podem ser responsáveis por reuniões.
+Esses funcionários podem ser associados como responsáveis pelas reuniões agendadas.
 
-🏢 Cadastro de Salas
+### 2. Cadastro de salas
+Permite cadastrar salas com:
+- número ou nome da sala
+- quantidade de lugares
 
-Permite cadastrar salas informando:
+Essas informações ajudam a organizar os espaços disponíveis para reunião.
 
-Número ou nome da sala
-Quantidade de lugares
+### 3. Agendamento de reuniões
+Permite registrar reuniões informando:
+- assunto
+- data
+- horário de início
+- horário de fim
+- funcionário responsável
+- sala
 
-O sistema impede o cadastro de salas duplicadas.
+Durante o agendamento, o sistema valida se já existe outra reunião na mesma sala e no mesmo intervalo de tempo.
 
-📅 Agendamento de Reuniões
+### 4. Listagem de reuniões agendadas
+Exibe todas as reuniões registradas no sistema, organizadas por:
+- data
+- horário
+- sala
+- responsável
+- assunto
 
-Permite agendar reuniões com:
+### 5. Edição de reuniões
+Permite alterar os dados de uma reunião já cadastrada, como:
+- assunto
+- data
+- horário
+- responsável
+- sala
 
-Assunto
-Data
-Horário de início e fim
-Funcionário responsável
-Sala
+Ao editar, o sistema também verifica conflitos de horário.
 
-✔ Validações importantes:
+### 6. Exclusão de reuniões
+Permite remover uma reunião do sistema.
 
-Não permite horários inválidos (início >= fim)
-Verifica conflitos de agendamento na mesma sala
-📋 Listagem de Reuniões
+### 7. Realocação de reuniões
+Permite mudar:
+- sala
+- data
+- horário de início
+- horário de fim
 
-Exibe todas as reuniões organizadas por:
+Essa funcionalidade é útil quando uma reunião precisa ser transferida para outro local ou outro período.
 
-Data
-Horário
-Sala
-Responsável
-Assunto
-✏️ Edição de Reuniões
+### 8. Consulta de salas livres
+Permite consultar quais salas estão disponíveis em:
+- uma data específica
+- uma faixa de horário específica
 
-Permite alterar:
+Essa funcionalidade ajuda na escolha da sala ideal antes de realizar um novo agendamento.
 
-Assunto
-Data
-Horário
-Funcionário
-Sala
+---
 
-✔ O sistema continua validando conflitos após edição.
+## Tecnologias Utilizadas
 
-❌ Exclusão de Reuniões
+Este projeto foi desenvolvido com as seguintes tecnologias:
 
-Permite remover reuniões do sistema de forma simples.
+- *Python 3*
+- *Streamlit*
+- *Dataclasses*
+- *Typing*
+- *Programação Orientada a Objetos (POO)*
 
-🔄 Realocação de Reuniões
+---
 
-Permite alterar:
+## Estrutura do Projeto
 
-Data
-Horário
-Sala
+A estrutura básica do projeto pode ser organizada da seguinte forma:
 
-✔ Ideal para reorganização de agendas.
-
-🔍 Consulta de Salas Livres
-
-Permite verificar quais salas estão disponíveis com base em:
-
-Data
-Intervalo de horário
-🧠 Regras de Negócio
-Uma sala não pode ter duas reuniões no mesmo horário
-O horário de início deve ser menor que o horário de fim
-Funcionários e salas devem existir antes do agendamento
-Não é permitido cadastrar duas salas com o mesmo nome
-🛠 Tecnologias Utilizadas
-Python 3
-Streamlit
-Dataclasses
-Typing
-Programação Orientada a Objetos (POO)
-📂 Estrutura do Projeto
+```bash
 projeto-salas-reuniao/
 │
-├── app.py              # Aplicação principal (Streamlit)
-├── README.md           # Documentação do projeto
-└── requirements.txt    # Dependências do projeto
-▶️ Como Executar o Projeto
-1. Clone o repositório
-git clone https://github.com/seu-usuario/seu-repositorio.git
-cd projeto-salas-reuniao
-2. Crie um ambiente virtual (opcional, mas recomendado)
-python -m venv venv
-
-Ative o ambiente:
-
-Windows
-
-venv\Scripts\activate
-
-Linux/Mac
-
-source venv/bin/activate
-3. Instale as dependências
-pip install -r requirements.txt
-4. Execute a aplicação
-streamlit run app.py
-5. Acesse no navegador
-
-O Streamlit abrirá automaticamente ou acesse:
-
-http://localhost:8501
-🧪 Dados Iniciais
-
-O sistema já inicia com alguns dados cadastrados automaticamente:
-
-Funcionários:
-Patrícia (Gerente Administrativa)
-Carlos (Analista)
-Salas:
-Sala 1 (6 lugares)
-Sala 2 (10 lugares)
-Sala 3 (20 lugares)
-📊 Modelagem do Sistema
-
-O sistema é baseado em três entidades principais:
-
-Funcionário
-Sala
-Reunião
-
-A classe SistemaReservas é responsável por gerenciar toda a lógica da aplicação, incluindo:
-
-Cadastro
-Validação
-Conflitos de horário
-Manipulação de dados
-⚠️ Possíveis Melhorias Futuras
-Persistência em banco de dados (SQLite, PostgreSQL)
-Sistema de login e autenticação
-Notificações de reuniões
-Exportação de relatórios
-Integração com calendário (Google Calendar)
-📸 Interface
-
-A interface foi construída com Streamlit, organizada em abas:
-
-Funcionários
-Salas
-Agendamentos
-Edição/Exclusão
-Realocação
-Consulta de salas livres
-Reuniões agendadas
-👨‍💻 Autor
-
-Projeto desenvolvido para fins acadêmicos.
-
-📄 Licença
-
-Este projeto está sob a licença MIT. Sinta-se livre para usar e modificar.
+├── app.py
+├── README.md
+└── requirements.txt
