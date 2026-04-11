@@ -1,47 +1,208 @@
-# Lista de Compras - Sistema Acadêmico
+📘 Exercícios de Modelagem UML
 
-## Visão Geral
-Sistema desenvolvido para controle de lista de compras com base em previsões mensais e valores reais.
+Identificação de Classes, Atributos e Métodos
+📌 Sobre o Projeto
 
-## Arquitetura
-- Python
-- Streamlit
-- Estado em memória (`session_state`)
+Este projeto reúne uma série de exercícios práticos voltados para Análise Orientada a Objetos, com foco na identificação de classes, atributos, métodos e relacionamentos em diferentes cenários do cotidiano.
 
-## Estrutura
-- `app.py`
-- `requirements.txt`
+Os exercícios foram propostos na disciplina de Análise e Projeto de Sistemas I, do curso de Ciência da Computação do UNIPÊ.
 
-## Funcionalidades
-- Cadastro de produtos
-- Atualização de quantidade comprada
-- Atualização de preço estimado
-- Cálculo automático de variações
-- Exibição tabular dos valores previstos e reais
+O objetivo principal é desenvolver a habilidade de transformar problemas reais em modelos conceituais utilizando UML.
 
-## Modelagem
-A modelagem utiliza atributos derivados para simplificar relações:
-- evita entidades externas
-- reduz complexidade estrutural
+🎯 Objetivos
+Desenvolver raciocínio orientado a objetos
+Identificar:
+Classes
+Atributos
+Métodos
+Relacionamentos
+Modelar cenários reais em UML
+Praticar abstração e organização de sistemas
+🧠 Conteúdos Trabalhados
+Análise Orientada a Objetos
+Modelagem de Classes
+Relacionamentos entre objetos
+Atributos derivados
+Multiplicidade
+Herança
+📂 Estrutura dos Exercícios
 
-## Decisão Arquitetural
-A exclusão de marcas:
-- simplifica o domínio
-- reduz acoplamento
-- melhora performance
+O projeto contém 11 exercícios, cada um com um cenário específico para modelagem.
 
-## Execução
+🔹 1. Conta de Luz
 
-### 1. Instale as dependências
-```bash
-pip install -r requirements.txt
-```
+Sistema de controle de gastos mensais de energia elétrica.
 
-### 2. Execute a aplicação
-```bash
-streamlit run app.py
-```
+Principais elementos:
 
-## Observações
-- Os dados ficam armazenados em memória durante a sessão.
-- Ao recarregar a aplicação, os dados podem ser perdidos.
+Data da leitura
+Número da leitura
+Consumo (KW)
+Valor da conta
+Data de pagamento
+Média de consumo
+
+Funcionalidades:
+
+Identificar mês de menor consumo
+Identificar mês de maior consumo
+🔹 2. Classe TextoSaída
+
+Classe responsável por configurar a exibição de textos.
+
+Atributos:
+
+Tamanho da fonte
+Cor da fonte
+Cor do fundo
+Tipo de componente (Label, Edit, Memo)
+
+Observação:
+
+Sem herança de componentes visuais
+🔹 3. Boneco em Movimento
+
+Simulação de um objeto que se movimenta na tela.
+
+Atributos:
+
+Nome
+Posição X
+Posição Y
+Direção (cima, baixo, esquerda, direita)
+🔹 4. Horário de Remédios
+
+Sistema de controle de medicação pessoal.
+
+Funcionalidades:
+
+Cadastro de remédios
+Sugestão automática de horários
+Organização de cronograma diário
+Reorganização em caso de atraso
+
+Dados importantes:
+
+Nome do paciente
+Dosagem
+Frequência diária
+Período de uso
+🔹 5. Gastos Diários
+
+Controle financeiro pessoal.
+
+Atributos:
+
+Tipo de gasto
+Data
+Valor
+Forma de pagamento
+
+Relatórios:
+
+Total mensal por tipo
+Agrupamento por forma de pagamento
+🔹 6. Comanda Eletrônica (PDV)
+
+Sistema de controle de consumo em padaria.
+
+Funcionalidades:
+
+Registro de produtos consumidos
+Cálculo do valor total
+Finalização da compra no caixa
+🔹 7. Lista de Compras
+
+Controle mensal de compras domésticas.
+
+Atributos:
+
+Produto
+Unidade
+Quantidade prevista
+Quantidade comprada
+Preço estimado
+
+Observações:
+
+Ajustes mensais de preços
+Variação de quantidade conforme necessidade
+🔹 8. Coleção de CDs
+
+Cadastro de coleção musical.
+
+Dados:
+
+Nome do artista
+Título do CD
+Ano de lançamento
+🔹 9. Coleção de CDs (Variação)
+
+Versão mais completa do sistema anterior.
+
+Novos requisitos:
+
+CDs com múltiplos artistas (coletânea)
+Lista de músicas
+Duração das faixas
+Identificação de CD duplo
+
+Consultas:
+
+CDs por músico
+CDs que contêm determinada música
+🔹 10. Sala de Reunião
+
+Sistema de controle de reservas de salas.
+
+Funcionalidades:
+
+Agendamento de reuniões
+Realocação de horários
+Consulta de disponibilidade
+
+Dados adicionais:
+
+Nome do funcionário
+Cargo
+Ramal
+Capacidade da sala
+🔹 11. Herança
+
+Exercício focado em reutilização de código.
+
+Classes:
+
+Funcionário
+Cliente
+
+Objetivo:
+
+Criar uma superclasse com atributos comuns
+Aplicar conceito de herança
+🧩 Habilidades Desenvolvidas
+
+Ao concluir os exercícios, você será capaz de:
+
+Modelar sistemas orientados a objetos
+Criar diagramas de classes UML
+Identificar padrões de modelagem
+Trabalhar com abstração e reutilização (herança)
+Interpretar requisitos de sistemas reais
+🛠️ Como Utilizar
+Leia cada cenário atentamente
+Identifique:
+Classes principais
+Atributos
+Métodos
+Modele:
+Diagrama de classes UML
+(Opcional) Implemente em alguma linguagem de programação
+🎓 Contexto Acadêmico
+Instituição: Centro Universitário de João Pessoa (UNIPÊ)
+Curso: Ciência da Computação
+Disciplina: Análise e Projeto de Sistemas I
+Professor: Ricardo Roberto de Lima
+📎 Conclusão
+
+Este conjunto de exercícios é essencial para consolidar os fundamentos da modelagem orientada a objetos, sendo uma base importante para o desenvolvimento de sistemas mais complexos.
