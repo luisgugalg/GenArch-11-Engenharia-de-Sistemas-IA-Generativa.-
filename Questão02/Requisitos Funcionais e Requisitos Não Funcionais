@@ -1,0 +1,71 @@
+Requisitos Funcionais
+Permitir definir um texto a ser exibido.
+Permitir configurar o tamanho da letra do texto.
+Permitir configurar a cor da fonte.
+Permitir configurar a cor de fundo.
+Permitir escolher o tipo de componente onde o texto será exibido (label, edit ou memo).
+Exibir o texto com as configurações definidas.
+Permitir alterar as configurações do texto.
+Requisitos Não Funcionais
+O sistema deve ser independente de linguagem (não vinculado a componentes visuais reais).
+As cores devem ser limitadas às opções: preto, branco, azul, amarelo e cinza.
+A interface de configuração deve ser simples e intuitiva.
+As configurações devem ser aplicadas corretamente ao texto.
+O sistema deve validar entradas inválidas (ex: cor fora da lista).
+O código deve ser organizado e de fácil manutenção (orientado a objetos).
+Classes, Atributos e Métodos
+1. Classe: TextoSaida
+
+Classe principal responsável por configurar e representar o texto.
+
+Atributos:
+texto
+tamanhoLetra
+corFonte
+corFundo
+tipoComponente (label, edit, memo)
+Métodos:
+definirTexto(texto)
+definirTamanhoLetra(tamanho)
+definirCorFonte(cor)
+definirCorFundo(cor)
+definirTipoComponente(tipo)
+validarCor(cor)
+exibirTexto()
+(Opcional – Melhor Modelagem)
+
+Você pode melhorar o modelo criando enumerações:
+
+Enum: Cor
+preto
+branco
+azul
+amarelo
+cinza
+Enum: TipoComponente
+label
+edit
+memo
+Resposta Curta (para entregar)
+
+Classe:
+
+TextoSaida
+
+Atributos:
+
+texto
+tamanhoLetra
+corFonte
+corFundo
+tipoComponente
+
+Métodos:
+
+definirTexto()
+definirTamanhoLetra()
+definirCorFonte()
+definirCorFundo()
+definirTipoComponente()
+exibirTexto()
+validarCor()
