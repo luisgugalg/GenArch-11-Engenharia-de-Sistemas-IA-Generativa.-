@@ -1,0 +1,15 @@
+Requisitos Funcionais (RF) 
+RF01 - Cadastrar artista (cantor(a) ou conjunto) pelo nome.
+RF02 - Cadastrar CD informando: artista, título e ano de lançamento.
+RF03 - Listar todos os CDs cadastrados.
+RF04 - Pesquisar CDs por artista (nome).
+RF05 - Pesquisar CDs por título (parcial).
+RF06 - Editar os dados de um CD (título, ano, artista).
+RF07 - Excluir um CD.
+RF08 - Evitar duplicidade óbvia (mesmo artista + mesmo título + mesmo ano).
+
+Requisitos NÃO Funcionais (RNF) 
+RNF01 - Interface simples e responsiva (cadastro, listagem e busca).
+RNF02 - Validações: ano coerente (ex.: 1900 - 2100), campos obrigatórios.
+RNF03 - Consultas rápidas para coleções grandes (uso de índices/consultas simples).
+
