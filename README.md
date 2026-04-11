@@ -1,6 +1,8 @@
 📘 Exercícios de Modelagem UML
 
 Identificação de Classes, Atributos e Métodos
+
+
 📌 Sobre o Projeto
 
 Este projeto reúne uma série de exercícios práticos voltados para Análise Orientada a Objetos, com foco na identificação de classes, atributos, métodos e relacionamentos em diferentes cenários do cotidiano.
@@ -18,6 +20,8 @@ Métodos
 Relacionamentos
 Modelar cenários reais em UML
 Praticar abstração e organização de sistemas
+
+
 🧠 Conteúdos Trabalhados
 Análise Orientada a Objetos
 Modelagem de Classes
