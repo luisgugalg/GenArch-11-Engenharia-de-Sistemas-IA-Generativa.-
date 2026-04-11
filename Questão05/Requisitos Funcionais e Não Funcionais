@@ -1,0 +1,17 @@
+
+Requisitos Funcionais (RF) 
+RF01 – Cadastrar o tipo de Gasto (Remédio, roupa, comida) 
+RF02 – Cadastrar a Data do Gasto 
+RF03 – Cadastrar o valor do Gasto
+RF04 – Cadastrar a forma de Pagamento de cada tipo de casto (Dinheiro, cartão de crédito, cartão de débito, Ticket de Alimentação, Cheque)
+RF05 – Listar o Gasto ao final do mês, e gerar um relatório por tipo de pagamento. 
+RF06 – Editar um gasto já cadastrado.
+RF07 - Excluir um gasto já cadastrado
+RF08 – Selecionar um período para geração dos relatórios. 
+
+Requisitos NÃO funcionais (NRF)
+NRF01 - Interface simples e responsiva (cadastro/listagem/relatório).
+NRF02 - Relatório deve ser gerado rapidamente mesmo com muitos registros.
+NRF03 – Validações: valor > 0; data obrigatória; tipo e forma dentre valores permitidos.
+NRF04 – Liberada a exportação da planilha de gastos para o arquivo .csv 
+
