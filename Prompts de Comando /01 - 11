@@ -1,0 +1,485 @@
+01-
+
+Comando:
+
+Você é um especialista em Análise e Projeto de Sistemas Orientados a Objetos.
+
+Com base no cenário “Conta de Luz”, desenvolva uma solução completa e detalhada.
+
+Considere que o sistema controla contas mensais com os seguintes dados: data da leitura, número da leitura, consumo em kW, valor da conta, data de pagamento e média de consumo. O sistema também deve permitir identificar o mês de menor consumo e o mês de maior consumo.
+
+Sua resposta deve seguir EXATAMENTE esta estrutura:
+
+1. Entendimento do Problema
+Explique o cenário em suas palavras
+Identifique o objetivo do sistema
+2. Requisitos Funcionais
+Liste no mínimo 6 requisitos
+Use padrão: RF01, RF02…
+3. Requisitos Não Funcionais
+Liste no mínimo 5 requisitos (desempenho, usabilidade, etc.)
+4. Identificação das Classes
+Liste todas as classes com justificativa
+5. Atributos
+Nome, tipo e descrição
+6. Métodos
+Nome, parâmetros e descrição
+7. Relacionamentos
+Associações, agregações ou composições
+Explique cada uma
+8. Regras de Negócio
+Ex: cálculo de média, identificação de maior consumo
+9. Diagrama de Classes (PlantUML)
+Código completo e correto
+10. Implementação em Streamlit
+
+Crie um sistema funcional com:
+
+cadastro de contas
+listagem
+cálculo automático da média
+identificação do maior consumo
+identificação do menor consumo
+uso de st.session_state
+11. Melhorias Futuras
+Sugira pelo menos 3 evoluções
+
+
+
+02
+
+Comando:
+
+Atue como especialista em modelagem orientada a objetos.
+
+Desenvolva uma solução completa para a classe TextoSaída, que permite configurar:
+
+tamanho da fonte
+cor da fonte
+cor de fundo
+tipo de componente (label, edit, memo)
+
+As cores disponíveis são: preto, branco, azul, amarelo e cinza.
+
+Siga esta estrutura obrigatória:
+
+1. Análise do Problema
+2. Requisitos Funcionais (mínimo 5)
+3. Requisitos Não Funcionais (mínimo 4)
+4. Classes (com justificativa)
+5. Atributos (tipados)
+6. Métodos (com parâmetros)
+7. Relacionamentos (se houver)
+8. Regras de Negócio
+validação de cores
+validação de tipo de componente
+9. Diagrama PlantUML
+10. Código Streamlit
+
+Interface com:
+
+input de texto
+seleção de cor da fonte
+seleção de cor de fundo
+seleção do componente
+renderização visual (usar HTML/CSS dentro do Streamlit)
+11. Explicação Final
+
+
+03-
+
+Comando:
+
+Modele um sistema orientado a objetos para um boneco que se move na tela.
+
+O boneco possui:
+
+nome
+posição X
+posição Y
+direção (cima, baixo, esquerda, direita)
+
+Estruture a resposta:
+
+1. Interpretação do Problema
+2. Requisitos Funcionais (mínimo 5)
+3. Requisitos Não Funcionais
+4. Classes
+5. Atributos
+6. Métodos
+mover()
+mudarDirecao()
+etc.
+7. Relacionamentos
+8. Regras de Negócio
+limites da tela
+movimentação válida
+9. PlantUML
+10. Streamlit
+
+Interface com:
+
+botões de movimento
+exibição das coordenadas
+estado atual do boneco
+11. Possíveis Extensões
+animação
+múltiplos bonecos
+
+
+04- 
+
+Comando:
+
+Desenvolva uma solução OO completa para controle de horários de remédios.
+
+Inclua:
+
+cadastro do paciente
+nome do remédio
+dosagem
+frequência diária
+duração em dias
+geração automática de horários
+reorganização em caso de atraso
+Estrutura obrigatória:
+Entendimento do problema
+Requisitos funcionais (mínimo 8)
+Requisitos não funcionais (mínimo 5)
+Classes
+Atributos
+Métodos
+Relacionamentos como atributos derivados
+Regras de negócio
+PlantUML
+Streamlit com:
+cadastro
+geração de horários
+reorganização automática
+visualização diária
+Explicação detalhada da lógica
+
+
+05- 
+
+Comando:
+
+Você é um especialista em Análise e Projeto de Sistemas Orientados a Objetos.
+
+Com base no cenário “Gastos Diários”, desenvolva uma solução completa, detalhada e bem estruturada.
+
+O sistema deve permitir registrar gastos contendo:
+
+tipo do gasto (ex: alimentação, roupa, remédio, etc.)
+data do gasto
+valor
+forma de pagamento (dinheiro, crédito, débito, ticket alimentação, refeição)
+
+Além disso, o sistema deve gerar, ao final do mês:
+
+total de gastos mensais
+agrupamento por tipo de gasto
+agrupamento por forma de pagamento
+
+🔹 Sua resposta DEVE seguir exatamente esta estrutura:
+1. Entendimento do Problema
+Explique o cenário
+Identifique objetivos do sistema
+2. Requisitos Funcionais
+Liste no mínimo 8 requisitos
+Use padrão RF01, RF02...
+Inclua funcionalidades de cadastro, consulta e relatórios
+3. Requisitos Não Funcionais
+Liste no mínimo 6 (ex: desempenho, usabilidade, segurança)
+4. Identificação das Classes
+Liste todas as classes
+Justifique cada uma
+5. Atributos
+Nome, tipo e descrição
+6. Métodos
+Nome, parâmetros e finalidade
+7. Relacionamentos
+Representar como atributos derivados
+Explicar claramente
+8. Regras de Negócio
+Agrupamento por tipo
+Agrupamento por pagamento
+Cálculo de total mensal
+9. Diagrama de Classes (PlantUML)
+Código completo e válido
+10. Implementação em Streamlit
+
+Crie um sistema funcional contendo:
+
+formulário para cadastrar gastos
+listagem dos gastos
+filtro por mês
+agrupamento automático
+cálculo do total
+uso de st.session_state
+(opcional) gráfico de gastos
+
+11. Melhorias Futuras
+Sugira pelo menos 4 melhorias
+
+06-
+
+Comando:
+
+Desenvolva uma solução completa orientada a objetos para o sistema de Comanda Eletrônica de uma padaria.
+
+O sistema deve permitir:
+
+criação de uma comanda numerada
+registro de produtos consumidos
+registro da quantidade
+cálculo automático do valor total
+finalização da compra no caixa
+🔹 Estrutura obrigatória:
+1. Entendimento do Problema
+2. Requisitos Funcionais (mínimo 8)
+abrir comanda
+adicionar produto
+calcular total
+fechar comanda
+3. Requisitos Não Funcionais (mínimo 5)
+4. Classes Identificadas
+
+(ex: Comanda, Produto, ItemComanda, etc.)
+
+5. Atributos (tipados)
+6. Métodos
+
+(ex: adicionarItem, calcularTotal, fecharComanda)
+
+7. Relacionamentos
+Representar como atributos derivados
+8. Regras de Negócio
+total = soma (quantidade × valor unitário)
+comanda não pode ser alterada após fechamento
+9. PlantUML
+10. Streamlit
+
+Interface com:
+
+cadastro de produtos
+abertura de comanda
+inclusão de itens
+visualização da comanda
+cálculo do total
+botão de finalização
+11. Considerações finais
+
+
+07- 
+
+Comando:
+
+Desenvolva uma solução orientada a objetos para o sistema Lista de Compras Mensal.
+
+O sistema deve permitir:
+
+cadastrar produtos
+unidade de compra
+quantidade prevista
+quantidade comprada
+preço estimado
+
+Deve também:
+
+calcular total estimado
+permitir atualização de preço
+considerar variação entre previsto e comprado
+🔹 Estrutura:
+1. Entendimento do Problema
+2. Requisitos Funcionais (mínimo 8)
+3. Requisitos Não Funcionais (mínimo 5)
+4. Classes
+
+(ex: Produto, ListaCompra)
+
+5. Atributos
+6. Métodos
+7. Relacionamentos (atributos derivados)
+8. Regras de Negócio
+diferença entre previsto e comprado
+atualização de preço mensal
+9. PlantUML
+10. Streamlit
+
+Interface com:
+
+cadastro de produtos
+edição de quantidade
+cálculo automático do total
+exibição de lista completa
+11. Melhorias
+
+08-
+
+Comando:
+
+Desenvolva uma solução orientada a objetos para gerenciamento de uma coleção de CDs.
+
+O sistema deve armazenar:
+
+artista (ou banda)
+título do CD
+ano de lançamento
+🔹 Estrutura:
+1. Entendimento
+2. Requisitos Funcionais (mínimo 6)
+3. Requisitos Não Funcionais (mínimo 4)
+4. Classes
+5. Atributos
+6. Métodos
+7. Relacionamentos
+8. Regras de Negócio
+9. PlantUML
+10. Streamlit
+
+Interface com:
+
+cadastro
+listagem
+busca por artista
+filtro por ano
+11. Conclusão
+
+
+09- 
+
+Comando:
+
+Atualize o sistema de CDs considerando:
+
+CDs podem ser coletâneas (vários artistas)
+CD pode ser duplo
+cada CD possui músicas
+cada música possui tempo de duração
+
+Relatórios obrigatórios:
+
+CDs de um músico
+CDs que contêm uma música
+🔹 Estrutura:
+1. Análise da evolução do problema
+2. Requisitos Funcionais (mínimo 10)
+3. Requisitos Não Funcionais
+4. Classes
+
+(ex: CD, Artista, Música)
+
+5. Atributos
+6. Métodos
+7. Relacionamentos (com multiplicidade)
+representar como atributos derivados
+8. Regras de Negócio
+9. PlantUML (com multiplicidades)
+10. Streamlit
+
+Interface com:
+
+cadastro de CD
+múltiplos artistas
+cadastro de músicas
+consulta por artista
+consulta por música
+11. Explicação da modelagem
+
+
+10-
+
+Comando:
+
+Desenvolva um sistema orientado a objetos para controle de salas de reunião.
+
+O sistema deve permitir:
+
+cadastro de salas (com capacidade)
+cadastro de funcionários
+agendamento de reuniões
+realocação (mudança de sala, data ou horário)
+consulta de salas livres por período
+🔹 Estrutura:
+1. Entendimento do problema
+2. Requisitos Funcionais (mínimo 10)
+3. Requisitos Não Funcionais
+4. Classes
+
+(ex: Sala, Reunião, Funcionário)
+
+5. Atributos
+6. Métodos
+7. Relacionamentos (atributos derivados)
+8. Regras de Negócio
+conflito de horário
+capacidade da sala
+9. PlantUML (com multiplicidades)
+10. Streamlit
+
+Interface com:
+
+cadastro de salas
+cadastro de funcionários
+agendamento
+remarcação
+consulta de disponibilidade
+11. Considerações finais
+
+
+
+11- 
+
+Comando:
+
+Reestruture o modelo utilizando HERANÇA.
+
+Crie uma superclasse que represente os atributos comuns entre:
+
+Cliente
+Funcionário
+
+Considere:
+
+nome
+data de nascimento
+endereço
+telefones
+
+E mantenha atributos específicos:
+
+Funcionário → salário, cargo, matrícula
+Cliente → profissão, código
+🔹 Estrutura:
+1. Entendimento do problema
+2. Requisitos Funcionais (mínimo 6)
+3. Requisitos Não Funcionais
+4. Identificação da Superclasse
+
+(ex: Pessoa)
+
+5. Subclasses
+Cliente
+Funcionário
+6. Atributos
+
+(divididos corretamente)
+
+7. Métodos
+
+(incluindo herdados)
+
+8. Relacionamentos
+9. PlantUML (com herança)
+10. Streamlit
+
+Interface com:
+
+cadastro de cliente
+cadastro de funcionário
+exibição de dados herdados
+promoção de funcionário
+reajuste salarial
+cálculo de idade
+
