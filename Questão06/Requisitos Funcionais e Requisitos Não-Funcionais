@@ -1,0 +1,20 @@
+
+Requisitos Funcionais (RF) 
+RF01 – Cadastrar produtos com nome e valor unitário, e código. 
+RF02 – Abrir e cadastrar comanda.
+RF03 – Registrar consumo (Quantidade, preço)
+RF04 – Listar os itens da comanda 
+RF05 – Ler os itens da comanda e somar seu preço.
+RF06 – Finalizar Comanda
+RF07 - Após o fechamento, impedir o lançamento de novos produtos. 
+
+2) Requisitos Não-Funcionais (RNF)
+RNF01 – Interface simples e didática. 
+RNF02 - Validações: quantidade >= 1; valor unitário > 0; número da comanda único.
+RNF03 – Gerar comandas em ordem crescente e distintas uma da outra. 
+
+
+
+
+
+
