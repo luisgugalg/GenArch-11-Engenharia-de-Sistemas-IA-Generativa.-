@@ -1,95 +1,215 @@
 Requisitos Funcionais
 
-São as funções que o sistema deve realizar.
-
-Cadastrar uma conta de luz mensal.
-Registrar a data da leitura do relógio.
-Registrar o número da leitura.
-Registrar a quantidade de KW gastos no mês.
-Registrar o valor a pagar da conta.
-Registrar a data de pagamento.
-Registrar a média de consumo.
-Consultar o mês de menor consumo.
-Consultar o mês de maior consumo.
-Exibir os dados das contas cadastradas em formato de lista ou planilha.
+Permitir cadastrar um remédio.
+Permitir informar o nome da pessoa que vai tomar o remédio.
+Permitir informar a data de início do tratamento.
+Permitir informar a quantidade de dias prescrita pelo médico.
+Permitir informar a quantidade de vezes ao dia que o remédio deve ser tomado.
+Permitir informar a dosagem do remédio.
+Permitir informar o nome do remédio.
+Sugerir todos os horários possíveis para tomar o remédio no momento do cadastro.
+Permitir que o usuário escolha os melhores horários entre os sugeridos.
+Calcular até que data o remédio deverá ser tomado.
+Gerar uma planilha de horários dos remédios.
+Permitir consultar a planilha diária de horários.
+Reorganizar os horários do dia em caso de atraso na tomada do remédio.
+Atualizar a planilha do dia com os novos horários reorganizados.
+Exibir os horários do dia para acompanhamento do usuário.
 Requisitos Não Funcionais
 
-São características de qualidade ou restrições do sistema.
+São as características de qualidade e restrições do sistema.
 
-O sistema deve armazenar os dados de forma organizada e consistente.
-A consulta de menor e maior consumo deve ser feita rapidamente.
-O sistema deve permitir fácil visualização das informações mensais.
-Os campos de data devem seguir um formato padrão, por exemplo dd/mm/aaaa.
-Os valores numéricos devem ser apresentados corretamente, com casas decimais quando necessário.
-O sistema deve garantir exatidão nos cálculos de consumo e média.
-A interface deve ser simples e de fácil uso.
-Os dados cadastrados devem poder ser atualizados sem comprometer os registros existentes.
-Classes, Atributos e Métodos
-1. Classe: ContaDeLuz
+A aplicação deve ser fácil de usar em smartphone.
+A aplicação deve apresentar os horários de forma clara e organizada.
+O sistema deve calcular corretamente a data final do tratamento.
+O sistema deve reorganizar os horários do dia de forma automática e confiável.
+O sistema deve armazenar os dados dos remédios com consistência.
+A consulta da planilha diária deve ser rápida.
+A interface deve ser simples para permitir uso pessoal no dia a dia.
+O sistema deve minimizar erros no cadastro dos dados.
+A aplicação deve funcionar de forma prática para controle pessoal de medicamentos.
+As informações exibidas devem ser legíveis e compreensíveis para o usuário.
 
-Representa cada conta mensal.
 
-Atributos:
 
-dataLeitura
-numeroLeitura
-kwGasto
-valorPagar
-dataPagamento
-mediaConsumo
-mesReferencia
 
-Métodos:
+Classes, atributos e métodos
+1. Classe: Remedio
 
-cadastrarConta()
-calcularMediaConsumo()
-obterMesReferencia()
-exibirConta()
-2. Classe: ControleContaDeLuz
-
-Responsável por gerenciar o conjunto de contas cadastradas.
+Representa o remédio cadastrado.
 
 Atributos:
 
-listaContas
+nomeRemedio
+dosagem
+quantidadeDias
+vezesAoDia
 
 Métodos:
 
-adicionarConta(conta)
-buscarMenorConsumo()
-buscarMaiorConsumo()
-listarContas()
-gerarRelatorio()
-Possível resposta curta para entregar
+cadastrarRemedio()
+calcularDuracaoTratamento()
+gerarHorariosPossiveis()
+exibirDadosRemedio()
+2. Classe: Pessoa
 
+Representa quem vai tomar o remédio.
+
+Atributos:
+
+nomePessoa
+remedios : Lista<Remedio> (atributo derivado do relacionamento)
+
+Métodos:
+
+cadastrarPessoa()
+adicionarRemedio(remedio)
+listarRemedios()
+3. Classe: Prescricao
+
+Representa o cadastro do tratamento com datas e frequência.
+
+Atributos:
+
+dataInicio
+dataFim (derivado: calculado a partir de dataInicio + quantidadeDias)
+remedio : Remedio (atributo derivado do relacionamento)
+pessoa : Pessoa (atributo derivado do relacionamento)
+
+Métodos:
+
+calcularDataFim()
+vincularPessoa()
+vincularRemedio()
+gerarPlanilhaHorarios()
+4. Classe: HorarioRemedio
+
+Representa os horários escolhidos e organizados para tomar o remédio.
+
+Atributos:
+
+horariosPossiveis
+horariosEscolhidos
+horariosDoDia
+prescricao : Prescricao (atributo derivado do relacionamento)
+
+Métodos:
+
+sugerirHorarios()
+escolherHorario()
+reorganizarHorariosDia()
+listarHorariosDoDia()
+5. Classe: PlanilhaHorarios
+
+Representa a planilha diária de horários dos remédios.
+
+Atributos:
+
+data
+listaHorarios : Lista<HorarioRemedio> (atributo derivado do relacionamento)
+pessoa : Pessoa (atributo derivado do relacionamento)
+
+Métodos:
+
+gerarPlanilhaDia()
+exibirPlanilha()
+atualizarPlanilha()
+reorganizarAtrasos()
+Relacionamentos representados como atributos derivados
+
+Como a questão pede isso, eles podem aparecer assim:
+
+Pessoa
+remedios : Lista<Remedio>
+Prescricao
+pessoa : Pessoa
+remedio : Remedio
+HorarioRemedio
+prescricao : Prescricao
+PlanilhaHorarios
+pessoa : Pessoa
+listaHorarios : Lista<HorarioRemedio>
+Resposta mais enxuta para entregar
 Classes:
+Pessoa
+Remedio
+Prescricao
+HorarioRemedio
+PlanilhaHorarios
+Atributos:
 
-ContaDeLuz
-ControleContaDeLuz
+Pessoa
 
-Atributos da classe ContaDeLuz:
+nomePessoa
+remedios
 
-dataLeitura
-numeroLeitura
-kwGasto
-valorPagar
-dataPagamento
-mediaConsumo
-mesReferencia
+Remedio
 
-Métodos da classe ContaDeLuz:
+nomeRemedio
+dosagem
+quantidadeDias
+vezesAoDia
 
-cadastrarConta()
-calcularMediaConsumo()
-exibirConta()
+Prescricao
 
-Atributos da classe ControleContaDeLuz:
+dataInicio
+dataFim
+pessoa
+remedio
 
-listaContas
+HorarioRemedio
 
-Métodos da classe ControleContaDeLuz:
+horariosPossiveis
+horariosEscolhidos
+horariosDoDia
+prescricao
 
-adicionarConta()
-buscarMenorConsumo()
-buscarMaiorConsumo()
-listarContas()
+PlanilhaHorarios
+
+data
+listaHorarios
+pessoa
+Métodos:
+
+Pessoa
+
+cadastrarPessoa()
+adicionarRemedio()
+listarRemedios()
+
+Remedio
+
+cadastrarRemedio()
+calcularDuracaoTratamento()
+gerarHorariosPossiveis()
+
+Prescricao
+
+calcularDataFim()
+gerarPlanilhaHorarios()
+
+HorarioRemedio
+
+sugerirHorarios()
+escolherHorario()
+reorganizarHorariosDia()
+
+PlanilhaHorarios
+
+gerarPlanilhaDia()
+exibirPlanilha()
+atualizarPlanilha()
+reorganizarAtrasos()
+Observação importante
+
+O atributo dataFim é derivado, porque ele pode ser calculado com base em:
+
+dataInicio
+quantidadeDias
+
+E os relacionamentos pedidos como atributos derivados são, por exemplo:
+
+pessoa
+remedio
+prescricao
+listaHorarios
